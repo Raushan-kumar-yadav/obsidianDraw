@@ -284,3 +284,55 @@
   font-style: italic;
   padding: 10px 0;
 }
+
+/* Keep CanvasDraw's compact toolbar inside its editor when Excalidraw is also enabled. */
+.obsidian-draw__modal .excalidraw--mobile .App-bottom-bar {
+  inset: 0;
+  width: auto;
+  max-width: none;
+  transform: none;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.obsidian-draw__modal .excalidraw--mobile .App-bottom-bar > .Island {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.obsidian-draw__modal .excalidraw--mobile footer.App-toolbar {
+  display: block;
+}
+
+.obsidian-draw__modal .excalidraw--mobile .App-toolbar-content {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 0;
+  pointer-events: none;
+}
+
+.obsidian-draw__modal .excalidraw--mobile .App-toolbar-content > *,
+.obsidian-draw__modal .excalidraw--mobile .App-mobile-menu {
+  pointer-events: var(--ui-pointerEvents);
+}
+
+/* The menu button has its own surface. Group the history buttons at the opposite edge. */
+.obsidian-draw__modal .excalidraw--mobile .App-toolbar-content > div:has(> [data-testid="button-undo"]) {
+  display: flex;
+  margin-inline-start: auto;
+  background-color: var(--island-bg-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 0 0 1px var(--color-surface-lowest);
+}
+
+/* Give the selection tools their own surfaces when they are visible. */
+.obsidian-draw__modal .excalidraw--mobile .App-toolbar-content > .ToolIcon,
+.obsidian-draw__modal .excalidraw--mobile .App-mobile-menu {
+  background-color: var(--island-bg-color);
+  border-radius: var(--border-radius-lg);
+}
